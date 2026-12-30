@@ -4,7 +4,7 @@ Goal: when a local person asks a question in a community (a town or regional sub
 
 ## Hard rules
 
-1. The business owner, an employee, or an account whose profile says it works for the business posts. Never an undisclosed account.
+1. Posting happens only from the client's own accounts, controlled by the client (the business owner), and each post discloses the connection to the business. Never an agency account or an undisclosed account.
 2. No fake, aged, bought or warmed-up accounts. No vote manipulation. No asking friends to upvote.
 3. Read and follow each community's rules before drafting. Many local subreddits ban self-promotion or business recommendations outside a weekly thread. If the rules do not allow it, do not post.
 4. Answer the question first. Mention the business only when it is relevant, and disclose the connection in the same comment.

@@ -89,10 +89,10 @@ class AuditSnapshotTests(unittest.TestCase):
             self.assertIn("3 fixes any shop can make right away", blob)
             self.assertIn("Dated AI-answer proof log", blob)
             self.assertIn("$497", blob)
-            self.assertIn("credited to month 1 within 30 days", blob)
+            self.assertIn("credited to month 1 if you upgrade within 30 days", blob)
             self.assertIn(snap.CITATION_SPRINT_URL, blob)
-            self.assertIn("$89/mo per platform", blob)
-            self.assertIn(snap.PORCHPOST_URL, blob)
+            self.assertNotIn("$89/mo", blob)
+            self.assertNotIn("PorchPost", blob)
             self.assertIn("2026-12-23", blob)
             self.assertIn("2026-12-27", blob)
         self.assertIn("<!DOCTYPE html>", page)
@@ -201,6 +201,21 @@ class AuditSnapshotTests(unittest.TestCase):
         fixes = snap.three_fixes(gaps, "Sampletown")
         self.assertEqual(len(fixes), 3)
         self.assertIn("FAQ", fixes[0])
+
+
+    def test_refuses_output_inside_public_repo(self):
+        repo = Path(__file__).resolve().parent.parent
+        with self.assertRaises(SystemExit):
+            snap.write_outputs({}, str(repo), "sample")
+
+    def test_template_matches_generated_snapshot(self):
+        template = (Path(__file__).resolve().parent.parent / "delivery" / "SNAPSHOT-TEMPLATE.md").read_text(encoding="utf-8")
+        code, md, page = run_cli([])
+        for line in md.splitlines():
+            if line.startswith("#"):
+                self.assertIn(line, template)
+        self.assertIn(snap.PROOF_EMPTY, template)
+        self.assertIn(snap.CITATION_SPRINT_URL, template)
 
 
 if __name__ == "__main__":

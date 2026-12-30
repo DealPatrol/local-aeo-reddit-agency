@@ -91,12 +91,12 @@ def drafts_for(r):
         "Hi %s team,\n\n"
         "I looked at your website%s and noticed %s. "
         "These are small on-site details that help search tools understand who you are and where you work.\n\n"
-        "I can send you a free one-page check of what I found, with screenshots. Want it?\n\n"
+        "I can send you a free one-page check of what I found. Want it?\n\n"
         "%s"
     ) % (name, name, where, g, SENDER)
     text = (
         "Hi, this is %s. I looked at the %s website and noticed %s. "
-        "Want a free one-page check with screenshots? %s"
+        "Want a free one-page check of your website? %s"
     ) % (SENDER, name, g, STOP_LINE)
     return {"name": name, "gaps_used": gaps, "email_draft": email, "text_draft": text}
 

@@ -16,20 +16,19 @@ unless that flag is present.
 Wording rules built in:
   * On-site facts only, unless a proof-log entry was actually supplied.
   * Process, deliverables, and schedule only. No outcome promises.
-  * Next step uses the approved Citation Sprint ($497) and optional PorchPost
-    ($89/mo per platform) links. No other prices.
+  * Next step uses the approved Citation Sprint ($497) only.
 
 Usage:
   python3 tools/audit_snapshot.py \\
     --name "Sample Heating" --trade HVAC --city Sampletown --state AL \\
     --url https://example.com --site-check check.json \\
     --checked-on 2026-12-23 --prepared-on 2026-12-27 \\
-    --out-dir ./snapshots --slug sample-heating
+    --out-dir /workspace/never-miss-a-job/daily/YYYY-MM-DD-snapshots --slug sample-heating
 
   python3 tools/site_check.py https://example.com --name "Sample Heating" --city Sampletown --json \\
     | python3 tools/audit_snapshot.py --name "Sample Heating" --trade HVAC \\
         --city Sampletown --state AL --url https://example.com --site-check - \\
-        --out-dir ./snapshots
+        --out-dir /workspace/never-miss-a-job/daily/YYYY-MM-DD-snapshots
 """
 from __future__ import annotations
 
@@ -44,8 +43,7 @@ import urllib.request
 from datetime import date
 
 CITATION_SPRINT_URL = "https://buy.stripe.com/00wfZj2Vg68l05Hbus0Ba0k"
-PORCHPOST_URL = "https://buy.stripe.com/14A8wR3Zk68l05HeGE0Ba0N"
-PROOF_EMPTY = "Not run yet — optional live AI check available"
+PROOF_EMPTY = "Not checked yet. No claim is made about what an AI search tool says."
 XAI_URL = "https://api.x.ai/v1/chat/completions"
 
 # site_check finding text -> stable field key, gap sentence, plain-English fix.
@@ -273,7 +271,7 @@ def live_xai_proof(name, trade, city, state, api_key, post=None):
     stamp = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     return [{
         "timestamp": stamp,
-        "engine": "xAI",
+        "engine": "xAI (substitute AI search tool)",
         "question": question,
         "answer": answer.strip(),
         "mentioned": mentioned,
@@ -352,12 +350,9 @@ def render_markdown(s):
         "",
         "## Next step",
         "",
-        "If you want these on-site items handled for you, the Citation Sprint is $497 one-time. "
-        "It is credited to month 1 within 30 days. The work is the listed on-site fixes and citation cleanup, delivered on the agreed schedule.",
+        "If you want these on-site items handled for you, the Citation Sprint is $497 one-time. It is credited to month 1 if you upgrade within 30 days. It is delivered within 10 business days, or the $497 is refunded.",
         "",
         "Citation Sprint: %s" % CITATION_SPRINT_URL,
-        "",
-        "Optional local presence add-on: PorchPost, $89/mo per platform: %s" % PORCHPOST_URL,
         "",
         "This snapshot covers the website check and any dated proof-log entries above. It does not promise what an AI tool will say, or any ranking, lead, or call result.",
         "",
@@ -452,9 +447,8 @@ def render_html(s):
 
   <h2>Next step</h2>
   <div class="next">
-    <p>If you want these on-site items handled for you, the Citation Sprint is $497 one-time. It is credited to month 1 within 30 days. The work is the listed on-site fixes and citation cleanup, delivered on the agreed schedule.</p>
+    <p>If you want these on-site items handled for you, the Citation Sprint is $497 one-time. It is credited to month 1 if you upgrade within 30 days. It is delivered within 10 business days, or the $497 is refunded.</p>
     <p>Citation Sprint: <a href="%s">%s</a></p>
-    <p>Optional local presence add-on: PorchPost, $89/mo per platform: <a href="%s">%s</a></p>
   </div>
   <footer>This snapshot covers the website check and any dated proof-log entries above. It does not promise what an AI tool will say, or any ranking, lead, or call result.</footer>
 </main>
@@ -474,8 +468,6 @@ def render_html(s):
         proof_html,
         CITATION_SPRINT_URL,
         CITATION_SPRINT_URL,
-        PORCHPOST_URL,
-        PORCHPOST_URL,
     )
 
 
@@ -485,6 +477,11 @@ def slugify(value):
 
 
 def write_outputs(snapshot, out_dir, slug):
+    from pathlib import Path
+    repo = Path(__file__).resolve().parent.parent
+    dest = Path(out_dir).resolve()
+    if dest == repo or repo in dest.parents:
+        raise SystemExit("Refusing to write a snapshot inside this public repo. Pass --out-dir with a private folder.")
     os.makedirs(out_dir, exist_ok=True)
     md_path = os.path.join(out_dir, slug + ".md")
     html_path = os.path.join(out_dir, slug + ".html")
@@ -508,7 +505,7 @@ def parse_args(argv):
     ap.add_argument("--prepared-on", default="", help="Date printed as prepared (YYYY-MM-DD). Defaults to today.")
     ap.add_argument("--out-dir", default=".")
     ap.add_argument("--slug", default="")
-    ap.add_argument("--live-xai", action="store_true", help="Optional live AI check. Runs only if this flag is passed and XAI_API_KEY is set.")
+    ap.add_argument("--live-xai", action="store_true", help="Paid substitute check. Use only with Cole's approval. Requires XAI_API_KEY. Not evidence for named/not-named claims.")
     return ap.parse_args(argv)
 
 
