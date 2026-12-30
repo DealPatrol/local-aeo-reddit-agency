@@ -11,7 +11,7 @@ The starter README said "high-ticket retainers with outcome guarantees" and "Red
 - **Process guarantees only.** We guarantee the work and the schedule, not an AI answer. Outcome guarantees (for example "cited in ChatGPT or money back") wait on attorney review. Reddit Agency's pay-on-results promise is not copied.
 - **No seeding.** No planted mentions, no fake or warmed-up accounts, no vote manipulation. Community answers are written as drafts; the business owner posts them from the business's own disclosed account, follows each community's rules, and discloses the connection.
 - **Excluded until attorney review:** dental, med spa, and law firms.
-- **Gadsden and Etowah County outreach is paused.**
+- **Gadsden and Etowah County are open for outreach** (Cole lifted the earlier pause on Dec 18, 2026).
 - **No claims** about text-back, calendar booking, live transfer, booked jobs or revenue, or HIPAA.
 - **No invented case studies.** There are 0 paid clients so far.
 - Drafts only. Nothing is sent or posted by this repo.

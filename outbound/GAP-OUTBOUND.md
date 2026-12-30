@@ -4,7 +4,7 @@ Deeplead writes each email from public information about the recipient's company
 
 ## Steps
 
-1. Build the prospect list privately (not in this public repo). Drop dental, med spa, law firms, businesses in Gadsden and the rest of Etowah County (outreach paused), previously contacted businesses, and anyone who opted out.
+1. Build the prospect list privately (not in this public repo). Drop dental, med spa, law firms, previously contacted businesses, and anyone who opted out.
 2. Run the checker and the draft tool:
 
        python3 tools/site_check.py --batch prospects.csv --json > /tmp/checks.json

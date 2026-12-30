@@ -4,7 +4,7 @@ Target: first $497 Citation Sprint. Stretch: first $1,997 Found Local. There are
 
 Agents draft and check. Cole reviews, calls, sends and posts. $0 spend.
 
-Current process rules apply to every remaining day: prepare at most 5 new first-touch email drafts per weekday, exclude dental, med spa, law firms and Gadsden/Etowah, and follow [delivery/](../delivery/README.md) for handoffs and fulfillment. The daily prospecting routine stays paused while Cole has it paused.
+Current process rules apply to every remaining day: prepare at most 5 new first-touch email drafts per weekday, exclude dental, med spa and law firms, and follow [delivery/](../delivery/README.md) for handoffs and fulfillment. The daily prospecting routine stays paused while Cole has it paused.
 
 | Day | Date | Agent work | Cole |
 |---|---|---|---|

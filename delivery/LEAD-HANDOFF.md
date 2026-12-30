@@ -20,7 +20,7 @@ Nothing with lead or client details goes into this public repo.
 | # | Step | Owner | Action and timing |
 |---|---|---|---|
 | 1 | Lead arrives | Front Porch Growth intake | **Reply:** take the email or message from Cole's inbox. **Call:** Cole writes brief notes from the call to Front Porch Growth's callback number. **Form:** take the submission from the Front Porch Growth website inbox. Record source, date and time CT, business, trade, town, website, contact and what they asked. |
-| 2 | Screen | Front Porch Growth intake | Check all pipelines and suppression lists. Merge duplicates into one lead instead of creating another. Stop and tell Cole if the lead is dental, med spa or law. Do not send outbound follow-ups to Gadsden/Etowah while that pause stands; refer any inbound inquiry from that area to Cole. |
+| 2 | Screen | Front Porch Growth intake | Check all pipelines and suppression lists. Merge duplicates into one lead instead of creating another. Stop and tell Cole if the lead is dental, med spa or law. |
 | 3 | Hand off | Front Porch Growth intake to AEO Visibility Agency bot | Add or update the row in `sprint-pipeline.csv` with stage `interested`, and save the original message or call notes in the dated private folder. Hand off the same business day. |
 | 4 | Build snapshot | AEO Visibility Agency bot | Within 24 hours of the yes, build the snapshot with [SNAPSHOT-TEMPLATE.md](SNAPSHOT-TEMPLATE.md). Set stage to `snapshot ready`. |
 | 5 | Review and send snapshot | Cole | Cole checks the snapshot and cover note and sends it. Set stage to `snapshot sent` with the date. |

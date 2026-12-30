@@ -43,7 +43,7 @@ Never promise citations, being named by an AI search tool, rankings, traffic, le
 3. Never invent names, contact details, quotes, reviews, results or stats. Write "not available" when a fact is missing.
 4. In product names, titles and subject lines, say "an AI search tool". Name a specific tool only in body text when describing a real check.
 5. A claim that a business was named or not named needs a dated screenshot from a real AI search tool in the browser: a ChatGPT temporary chat, Google AI Overviews, or another named consumer AI search tool used directly. Web-search output and API answers are a "substitute AI search tool" and do not support that claim. Re-run checks older than about 7 days before using them in outreach. Drop prospects that are already named.
-6. Dental, med spa and law firms are excluded until attorney review. Outbound outreach to Gadsden and the rest of Etowah County is paused.
+6. Dental, med spa and law firms are excluded until attorney review.
 7. Outbound: at most 5 new first-touch emails per weekday, only to emails published on the business's own site. Follow-ups do not count toward the 5. Honor opt-outs and add them to the private suppression list.
 8. Reddit and Quora: the client posts approved drafts only from the client's own disclosed accounts. No fake reviews, astroturfing or fake portfolio.
 9. Make no claims about text-back, calendar booking, live transfer, booked jobs or revenue, or HIPAA. No receptionist bundle for healthcare.
