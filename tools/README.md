@@ -1,6 +1,6 @@
 # tools/
 
-All tools are Python 3 standard library only. No API keys, no paid services, $0.
+All tools are Python 3 standard library only. Default use needs no API keys and costs $0. The optional live API check is paid and is not part of normal delivery.
 
 ## site_check.py
 
@@ -25,3 +25,15 @@ Output files contain business names. Keep them off this public repo.
     python3 tools/test_gap_drafts.py
 
 Seven offline tests: gap priority, STOP line, banned claims, JavaScript sites, failed loads, no-gap sites, draft labeling.
+
+## audit_snapshot.py
+
+    python3 tools/audit_snapshot.py --name "Example" --trade HVAC --city Town --state AL \
+      --url https://example.com --site-check /tmp/check.json \
+      --out-dir /workspace/never-miss-a-job/daily/YYYY-MM-DD-snapshots --slug example
+
+Writes a one-page Markdown snapshot and printable HTML. Offline by default. It refuses to write inside this public repo. See [delivery/SNAPSHOT-TEMPLATE.md](../delivery/SNAPSHOT-TEMPLATE.md).
+
+    python3 tools/test_audit_snapshot.py
+
+Run both test files before opening a pull request.

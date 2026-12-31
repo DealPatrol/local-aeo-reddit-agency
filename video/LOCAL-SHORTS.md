@@ -27,6 +27,6 @@ No new repo.
 > Beat 1: what the problem looks like (show the photo).
 > Beat 2: what we did on this job (facts from the client).
 > Beat 3: one tip the viewer can check themselves.
-> Close: "[Business] in [town]. Call or book online."
+> Close: "[Business] in [town]. Call for details."
 
 No claims about results, rankings or AI recommendations. Label AI-generated visuals if any are used.

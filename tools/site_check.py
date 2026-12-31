@@ -6,7 +6,7 @@ Stdlib only, no API keys, $0. Makes at most 4 plain GET requests per site
 
 It checks ONLY what is on the public website. It does NOT report what ChatGPT,
 Google AI or Perplexity say about the business. That needs the real-tool
-screenshots in sops/02-real-check.md. Use this output as the "on-site" half of
+screenshots described in delivery/README.md. Use this output as the "on-site" half of
 the Free AI Visibility Snapshot, never as proof of AI rankings or lead gains.
 
 Usage:
